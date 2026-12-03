@@ -71,15 +71,6 @@ Users were assigned the appropriate Microsoft 365 licenses based on their requir
 
 <img width="949" height="302" alt="Screenshot 2026-12-03 170138" src="https://github.com/user-attachments/assets/8f46d7da-4309-4ea2-9b93-79c887eece09" />
 
-
-
-
-
-
-
-
-
-
 ---
 
 # 2. Salesforce Deployment
@@ -98,7 +89,8 @@ The Salesforce environment was configured to support:
 
 ### Evidence
 
-![Salesforce Organization](screenshots/03-salesforce-org.png)
+<img width="773" height="393" alt="Screenshot 2026-12-03 173938" src="https://github.com/user-attachments/assets/ae415e72-3a95-4d9d-81d9-b0c3759b744b" />
+
 
 ---
 
@@ -149,10 +141,6 @@ The Salesforce SSO configuration included:
 - Federation ID
 - SAML assertion validation
 
-### Evidence
-
-![Salesforce SAML Configuration](screenshots/04-salesforce-saml-config.png)
-
 ---
 
 # 4. SSO Validation
@@ -173,10 +161,6 @@ The configured SSO connection was tested using an organizational user.
 ### Result
 
 **SSO Status: ✅ Successful**
-
-### Evidence
-
-![Salesforce SSO Success](screenshots/05-salesforce-sso-success.png)
 
 ---
 
@@ -220,8 +204,9 @@ SVP Human Resources
 The hierarchy provides increasing record visibility based on organizational responsibility.
 
 ### Evidence
+<img width="1366" height="603" alt="image" src="https://github.com/user-attachments/assets/38c51683-e257-4dca-a823-5ac84ce9d9a6" />
 
-![Salesforce Role Hierarchy](screenshots/06-salesforce-role-hierarchy.png)
+<img width="457" height="382" alt="Screenshot 2026-12-03 180105" src="https://github.com/user-attachments/assets/04a99732-daa0-41ee-8403-2e3a058aa21d" />
 
 ---
 
@@ -268,11 +253,7 @@ The HR Employee profile does not provide high-level administrative capabilities 
 | Administrative Objects | Restricted |
 
 ### Evidence
-
-![HR Employee Profile](screenshots/07-hr-employee-profile.png)
-
-![HR Employee Permission Set](screenshots/08-hr-employee-permission-set.png)
-
+<img width="1558" height="499" alt="image" src="https://github.com/user-attachments/assets/2b3ff70d-606b-4d29-8f81-fedd17373587" />
 ---
 
 # 8. HR Manager Access
@@ -309,9 +290,10 @@ SVP Human Resources
 
 ### Evidence
 
-![HR Manager Profile](screenshots/09-hr-manager-profile.png)
+<img width="1558" height="499" alt="image" src="https://github.com/user-attachments/assets/2b3ff70d-606b-4d29-8f81-fedd17373587" />
 
-![HR Manager Permission Set](screenshots/10-hr-manager-permission-set.png)
+<img width="1189" height="522" alt="image" src="https://github.com/user-attachments/assets/254b1706-0144-4a56-8bf0-2c2ab7077cce" />
+
 
 ---
 
@@ -326,74 +308,7 @@ The final Salesforce authorization model separates the different IAM controls.
 | Permission Set | Adds specific permissions |
 | User | Receives the assigned access |
 
-### Important IAM Principle
-
-A Salesforce **Role does not replace a Profile**.
-
-A user can have:
-
-```text
-User
- ├── Role
- ├── Profile
- └── Permission Set(s)
-```
-
-Each component serves a different authorization purpose.
-
----
-
-# 10. Authentication vs Authorization
-
-This project demonstrates the distinction between authentication and authorization.
-
-### Authentication
-
-**Question: Who are you?**
-
-Implemented through:
-
-- Identity Provider
-- SSO
-- SAML
-- Federation
-- Identity mapping
-
-### Authorization
-
-**Question: What are you allowed to do?**
-
-Implemented through:
-
-- Salesforce Roles
-- Salesforce Profiles
-- Permission Sets
-- Least-privilege controls
-
-```text
-              Authentication
-                    │
-                    ▼
-             "Who are you?"
-                    │
-                    ▼
-                SSO / SAML
-                    │
-                    ▼
-              Authorization
-                    │
-                    ▼
-            "What can you do?"
-                    │
-          ┌─────────┼─────────┐
-          ▼         ▼         ▼
-        Role     Profile   Permission
-                              Set
-```
-
----
-
-# 11. Least Privilege
+# 10. Least Privilege
 
 The Salesforce implementation follows the principle of least privilege.
 
@@ -427,7 +342,7 @@ This prevents normal business users from receiving unnecessary administrative pr
 
 ---
 
-# 12. Testing & Validation
+# 11. Testing & Validation
 
 The environment was tested to validate both authentication and authorization.
 
@@ -442,13 +357,9 @@ The environment was tested to validate both authentication and authorization.
 | Administrative permissions | Restricted from HR users | ✅ PASS |
 | Salesforce role hierarchy | Record access follows hierarchy | ✅ PASS |
 
-### Evidence
-
-![Access Testing](screenshots/11-access-testing.png)
-
 ---
 
-# 13. SSO Troubleshooting
+# 12. SSO Troubleshooting
 
 During the Salesforce SSO implementation, authentication and identity mapping were validated to ensure the Identity Provider and Salesforce were correctly identifying the same user.
 
@@ -462,15 +373,12 @@ Troubleshooting included validation of:
 - SSO settings
 - Authentication results
 
-The troubleshooting process demonstrated an important IAM principle:
 
-> Successful authentication at the Identity Provider does not always mean the application will successfully authorize or map the user.
-
-The complete authentication chain must be validated.
+> Successful authentication at the Identity Provider does not always mean the application will successfully authorize or map the user. The complete authentication chain must be validated.
 
 ---
 
-# 14. Security Controls Implemented
+# 13. Security Controls Implemented
 
 ### 🔑 Centralized Identity
 
@@ -502,49 +410,7 @@ User access was tested after implementation to verify that the authorization mod
 
 ---
 
-# 15. Project Results
-
-The project successfully demonstrated the integration of business applications into an IAM environment.
-
-### Implemented
-
-- [x] Microsoft 365 deployment
-- [x] Microsoft 365 licensing
-- [x] Salesforce deployment
-- [x] Salesforce SSO
-- [x] SAML federation
-- [x] User identity mapping
-- [x] Salesforce role hierarchy
-- [x] Salesforce profiles
-- [x] Salesforce permission sets
-- [x] Least-privilege access
-- [x] Authentication testing
-- [x] Authorization testing
-- [x] SSO troubleshooting
-
----
-
-# 16. IAM Concepts Demonstrated
-
-This project demonstrates practical experience with:
-
-- Identity and Access Management (IAM)
-- Authentication
-- Authorization
-- Single Sign-On (SSO)
-- SAML 2.0
-- Federated Identity
-- Role-Based Access Control (RBAC)
-- Least Privilege
-- Access Provisioning
-- Permission Management
-- SaaS Application Integration
-- Identity Troubleshooting
-- Access Validation
-
----
-
-# 17. Skills Demonstrated
+# 14. Skills Demonstrated
 
 ### Identity & Access Management
 
