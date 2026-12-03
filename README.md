@@ -595,52 +595,7 @@ This project demonstrates practical experience with:
 
 ---
 
-# 18. Repository Structure
-
-```text
-mocorperate-iam-app-deployment/
-│
-├── README.md
-│
-├── screenshots/
-│   ├── 01-m365-tenant.png
-│   ├── 02-m365-license.png
-│   ├── 03-salesforce-org.png
-│   ├── 04-salesforce-saml-config.png
-│   ├── 05-salesforce-sso-success.png
-│   ├── 06-salesforce-role-hierarchy.png
-│   ├── 07-hr-employee-profile.png
-│   ├── 08-hr-employee-permission-set.png
-│   ├── 09-hr-manager-profile.png
-│   ├── 10-hr-manager-permission-set.png
-│   └── 11-access-testing.png
-│
-└── docs/
-    └── architecture.md
-```
-
----
-
-# 19. Security & Privacy Notice
-
-This project was created in a controlled lab environment using fictional organizational data.
-
-Screenshots and documentation should not contain:
-
-- Passwords
-- API keys
-- Client secrets
-- Private certificates
-- Recovery codes
-- Personal information
-- Production credentials
-- Sensitive tenant information
-
-All sensitive information should be redacted before publishing the repository.
-
----
-
-# 20. Final Architecture
+# 18. Final Architecture
 
 ```text
                          MOCORPERATE
@@ -667,7 +622,6 @@ All sensitive information should be redacted before publishing the repository.
                                  └──────────────────┘
 ```
 
----
 
 # 📌 Conclusion
 
@@ -685,20 +639,3 @@ The project demonstrates practical experience with:
 
 The resulting environment provides a practical example of how an organization can control **who can access an application, how they authenticate, and what they are allowed to do once inside the application.**
 
----
-
-## 🚀 Portfolio Highlights
-
-**Application Deployment:** Microsoft 365 & Salesforce
-
-**Identity:** Microsoft Entra ID / Okta
-
-**Authentication:** SSO / SAML
-
-**Authorization:** Salesforce RBAC
-
-**Access Controls:** Roles, Profiles, Permission Sets
-
-**Security Principle:** Least Privilege
-
-**Testing:** Authentication & Authorization Validation
