@@ -1,0 +1,2 @@
+# Microsoft-365-Salesforce-Application-Deployment-and-SSO-configuration.
+This project demonstrates the deployment and identity integration of Microsoft 365 and Salesforce for a fictional organization, Mocorperate.  The project focused on implementing centralized identity, Single Sign-On (SSO), SAML federation, Role-Based Access Control (RBAC), and least-privilege access across business applications.
