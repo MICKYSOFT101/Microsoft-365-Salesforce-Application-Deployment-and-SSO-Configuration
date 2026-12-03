@@ -65,6 +65,19 @@ Users were assigned the appropriate Microsoft 365 licenses based on their requir
 
 ### Evidence
 
+<img width="935" height="378" alt="Screenshot 2026-12-03 171257" src="https://github.com/user-attachments/assets/3843efa7-c518-4786-a3da-15482c382890" />
+
+<img width="959" height="451" alt="Screenshot 2026-12-03 170615" src="https://github.com/user-attachments/assets/4ca24dfb-6581-43c7-8ddb-d514e6548969" />
+
+<img width="949" height="302" alt="Screenshot 2026-12-03 170138" src="https://github.com/user-attachments/assets/8f46d7da-4309-4ea2-9b93-79c887eece09" />
+
+
+
+
+
+
+
+
 
 
 ---
