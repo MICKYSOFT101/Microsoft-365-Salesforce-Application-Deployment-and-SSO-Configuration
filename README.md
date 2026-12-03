@@ -294,6 +294,7 @@ SVP Human Resources
 
 <img width="1189" height="522" alt="image" src="https://github.com/user-attachments/assets/254b1706-0144-4a56-8bf0-2c2ab7077cce" />
 
+<img width="1257" height="804" alt="image" src="https://github.com/user-attachments/assets/e6c65176-9696-4329-b3f7-4ba984db12e6" />
 
 ---
 
@@ -489,9 +490,9 @@ Salesforce authorization was then separated from authentication through the impl
 
 **Roles → Profiles → Permission Sets**
 
-The project demonstrates practical experience with:
 
-**SSO + SAML + RBAC + Least Privilege + SaaS Application Integration**
 
-The resulting environment provides a practical example of how an organization can control **who can access an application, how they authenticate, and what they are allowed to do once inside the application.**
+**** UP TO THE NEXT ONE ****
+UNDERSTANDING CYBERARK
+
 
