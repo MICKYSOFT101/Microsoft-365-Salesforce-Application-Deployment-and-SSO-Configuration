@@ -1,108 +1,90 @@
-# Microsoft-365-Salesforce-Application-Deployment-and-SSO-configuration.
+# Microsoft-365-Salesforce-Application-Deployment-and-SSO-configuration
 
 ## 📌 Project Overview
 
-This project demonstrates the deployment and identity integration of **Microsoft 365 and Salesforce** for a fictional organization, **Mocorperate**.
+This project demonstrates the deployment and identity integration of Microsoft 365 and Salesforce for a fictional organization, Mocorperate.
 
-The project focused on implementing centralized identity, **Single Sign-On (SSO)**, **SAML federation**, **Role-Based Access Control (RBAC)**, and **least-privilege access** across business applications.
+The project focused on implementing centralized identity, Single Sign-On (SSO), SAML federation, Role-Based Access Control (RBAC), and least-privilege access across business applications.
 
 The goal was to simulate how an organization can integrate SaaS applications into an enterprise Identity and Access Management (IAM) environment.
 
----
+🎯 Project Objectives
+Deploy and configure Microsoft 365
+Configure Salesforce as a business application
+Configure user identities and application access
+Implement Single Sign-On (SSO)
+Configure SAML-based authentication for Salesforce
+Configure Salesforce RBAC
+Create role-based access for HR users
+Implement profiles and permission sets
+Apply least-privilege principles
+Test authentication and authorization
+Troubleshoot identity-mapping and SSO issues
+Document the implementation and security controls
+🏗️ Environment
+Component	Purpose
+Microsoft Entra ID	Identity and access management
+Microsoft 365	Business productivity application
+Okta	Application integration / identity platform
+Salesforce	CRM / business application
+SAML 2.0	Federated authentication
+Salesforce Roles	Record-level hierarchy
+Salesforce Profiles	Baseline authorization
+Salesforce Permission Sets	Additional permissions
 
-## 🎯 Project Objectives
+🔐 IAM Architecture
+<img width="442" height="394" alt="IAM architecture diagram" src="https://github.com/user-attachments/assets/fef01be4-3521-4c27-b5fc-e65077fda1b2" /> 
 
-- Deploy and configure Microsoft 365
-- Configure Salesforce as a business application
-- Configure user identities and application access
-- Implement Single Sign-On (SSO)
-- Configure SAML-based authentication for Salesforce
-- Configure Salesforce RBAC
-- Create role-based access for HR users
-- Implement profiles and permission sets
-- Apply least-privilege principles
-- Test authentication and authorization
-- Troubleshoot identity-mapping and SSO issues
-- Document the implementation and security controls
+<!-- TODO: add a short "Identity Integration" paragraph here stating your source of truth and sync flow (for example: on-prem AD -> Entra Connect -> Entra ID -> Okta -> Salesforce), and which system is the SAML IdP for Salesforce. -->
 
----
-
-# 🏗️ Environment
-
-| Component | Purpose |
-|---|---|
-| Microsoft Entra ID | Identity and access management |
-| Microsoft 365 | Business productivity application |
-| Okta | Application integration / identity platform |
-| Salesforce | CRM / business application |
-| SAML 2.0 | Federated authentication |
-| Salesforce Roles | Record-level hierarchy |
-| Salesforce Profiles | Baseline authorization |
-| Salesforce Permission Sets | Additional permissions |
-
----
-
-# 🔐 IAM Architecture
-
-<img width="442" height="394" alt="IAM ARCHITECTURE drawio" src="https://github.com/user-attachments/assets/fef01be4-3521-4c27-b5fc-e65077fda1b2" />
-
-
-# 1. Microsoft 365 Deployment
-
-## Overview
+Part 1: Application Deployment & SSO
+1. Microsoft 365 Deployment
+Overview
 
 Microsoft 365 was configured as the organization's business productivity platform.
 
 The deployment included:
 
-- User account configuration
-- Microsoft 365 licensing
-- Identity integration
-- Application access
-- Authentication testing
+User account configuration
+Microsoft 365 licensing
+Identity integration
+Application access
+Authentication testing
 
 Users were assigned the appropriate Microsoft 365 licenses based on their required services.
 
-### Evidence
+Evidence
+<img width="935" height="378" alt="Microsoft 365 user and license configuration" src="https://github.com/user-attachments/assets/3843efa7-c518-4786-a3da-15482c382890" /> 
 
-<img width="935" height="378" alt="Screenshot 2026-12-03 171257" src="https://github.com/user-attachments/assets/3843efa7-c518-4786-a3da-15482c382890" />
+<img width="959" height="451" alt="Microsoft 365 license assignment" src="https://github.com/user-attachments/assets/4ca24dfb-6581-43c7-8ddb-d514e6548969" /> 
 
-<img width="959" height="451" alt="Screenshot 2026-12-03 170615" src="https://github.com/user-attachments/assets/4ca24dfb-6581-43c7-8ddb-d514e6548969" />
+<img width="949" height="302" alt="Microsoft 365 user account" src="https://github.com/user-attachments/assets/8f46d7da-4309-4ea2-9b93-79c887eece09" />
 
-<img width="949" height="302" alt="Screenshot 2026-12-03 170138" src="https://github.com/user-attachments/assets/8f46d7da-4309-4ea2-9b93-79c887eece09" />
-
----
-
-# 2. Salesforce Deployment
+2. Salesforce Deployment
 
 Salesforce was deployed as the organization's CRM/business application.
 
 The Salesforce environment was configured to support:
 
-- Organizational users
-- Authentication
-- SSO
-- Role hierarchy
-- Profiles
-- Permission sets
-- Least-privilege access
+Organizational users
+Authentication
+SSO
+Role hierarchy
+Profiles
+Permission sets
+Least-privilege access
+Evidence
 
-### Evidence
+<img width="773" height="393" alt="Salesforce environment" src="https://github.com/user-attachments/assets/ae415e72-3a95-4d9d-81d9-b0c3759b744b" />
 
-<img width="773" height="393" alt="Screenshot 2026-12-03 173938" src="https://github.com/user-attachments/assets/ae415e72-3a95-4d9d-81d9-b0c3759b744b" />
+3. Salesforce SSO Implementation
+Authentication Architecture
 
-
----
-
-# 3. Salesforce SSO Implementation
-
-## Authentication Architecture
-
-Salesforce was configured for federated authentication using **SAML-based Single Sign-On**.
+Salesforce was configured for federated authentication using SAML-based Single Sign-On.
 
 The authentication flow was:
 
-```text
+text
 User
  │
  ▼
@@ -122,57 +104,68 @@ Salesforce
  │
  ▼
 Authenticated User
-```
 
 This allows users to authenticate through the organization's identity platform rather than relying solely on separate Salesforce authentication.
 
----
+<!-- TODO: replace "Identity Provider" above with the actual IdP name (Okta?), and note whether you tested SP-initiated (from Salesforce) or IdP-initiated (from the Okta tile). -->
 
-## SAML Configuration
+SAML Configuration
 
 The Salesforce SSO configuration included:
 
-- Identity Provider configuration
-- Service Provider configuration
-- SSO URL
-- Entity ID
-- SAML certificate
-- User identity mapping
-- Federation ID
-- SAML assertion validation
-
----
-
-# 4. SSO Validation
+Identity Provider configuration
+Service Provider configuration
+SSO URL
+Entity ID
+SAML certificate
+User identity mapping
+Federation ID
+SAML assertion validation
+4. SSO Validation
 
 The configured SSO connection was tested using an organizational user.
 
-### Test Process
+Test Process
+User accessed Salesforce.
+Salesforce initiated the configured SSO process.
+User was redirected to the Identity Provider.
+Identity Provider authenticated the user.
+A SAML assertion was generated.
+Salesforce received the assertion.
+Salesforce mapped the identity to the correct user.
+User successfully accessed Salesforce.
+Result
 
-1. User accessed Salesforce.
-2. Salesforce initiated the configured SSO process.
-3. User was redirected to the Identity Provider.
-4. Identity Provider authenticated the user.
-5. A SAML assertion was generated.
-6. Salesforce received the assertion.
-7. Salesforce mapped the identity to the correct user.
-8. User successfully accessed Salesforce.
+SSO Status: ✅ Successful
 
-### Result
+5. SSO Troubleshooting
 
-**SSO Status: ✅ Successful**
+During the Salesforce SSO implementation, authentication and identity mapping were validated to ensure the Identity Provider and Salesforce were correctly identifying the same user.
 
----
+Troubleshooting included validation of:
 
-# 5. Salesforce RBAC Implementation
+SAML configuration
+Federation ID
+User identity
+Salesforce user mapping
+Identity Provider configuration
+SSO settings
+Authentication results
 
-Authentication determines **who the user is**.
+<!-- TODO: add the specific problem you hit, its cause, and the fix (symptom -> cause -> resolution). This is the strongest part of the project. -->
 
-Authorization determines **what the user can access**.
+Successful authentication at the Identity Provider does not always mean the application will successfully authorize or map the user. The complete authentication chain must be validated.
+
+Part 2: Salesforce Authorization (RBAC)
+6. Salesforce RBAC Implementation
+
+Authentication determines who the user is.
+
+Authorization determines what the user can access.
 
 Salesforce authorization was implemented using three primary controls:
 
-```text
+text
                   Salesforce Authorization
                            │
              ┌─────────────┼─────────────┐
@@ -183,15 +176,11 @@ Salesforce authorization was implemented using three primary controls:
              ▼             ▼             ▼
         Record          Baseline       Additional
         Visibility      Permissions    Permissions
-```
-
----
-
-# 6. Salesforce Role Hierarchy
+7. Salesforce Role Hierarchy
 
 A Human Resources role hierarchy was created to represent organizational responsibility.
 
-```text
+text
 SVP Human Resources
         │
         ▼
@@ -199,84 +188,75 @@ SVP Human Resources
         │
         ▼
    HR Employee
-```
 
 The hierarchy provides increasing record visibility based on organizational responsibility.
 
-### Evidence
-<img width="1366" height="603" alt="image" src="https://github.com/user-attachments/assets/38c51683-e257-4dca-a823-5ac84ce9d9a6" />
+Evidence
 
-<img width="457" height="382" alt="Screenshot 2026-12-03 180105" src="https://github.com/user-attachments/assets/04a99732-daa0-41ee-8403-2e3a058aa21d" />
+<img width="1366" height="603" alt="Salesforce role hierarchy" src="https://github.com/user-attachments/assets/38c51683-e257-4dca-a823-5ac84ce9d9a6" /> 
+<img width="457" height="382" alt="Salesforce role hierarchy detail" src="https://github.com/user-attachments/assets/04a99732-daa0-41ee-8403-2e3a058aa21d" />
 
----
+8. HR Employee Access
+Role
 
-# 7. HR Employee Access
+HR Employee
 
-## Role
+Profile
 
-`HR Employee`
+Mocorperate HR Employee
 
-## Profile
+Permission Set
 
-`Mocorperate HR Employee`
+Mocorperate HR Employee Access
 
-## Permission Set
-
-`Mocorperate HR Employee Access`
-
-The HR Employee access model was designed around the **principle of least privilege**.
+The HR Employee access model was designed around the principle of least privilege.
 
 The user receives the permissions required for normal HR activities without unnecessary administrative privileges.
 
-### Restricted Administrative Permissions
+Restricted Administrative Permissions
 
 The HR Employee profile does not provide high-level administrative capabilities such as:
 
-- Modify All Data
-- View All Data
-- Manage Users
-- Manage Roles
-- Manage Profiles and Permission Sets
-- Customize Application
-- Author Apex
-- Modify Metadata
+Modify All Data
+View All Data
+Manage Users
+Manage Roles
+Manage Profiles and Permission Sets
+Customize Application
+Author Apex
+Modify Metadata
+Example Object Access
+Salesforce Object	Access
+Accounts	Read
+Contacts	Read / Create / Edit
+Cases	Read / Create / Edit
+Leads	Restricted
+Opportunities	Restricted
+Administrative Objects	Restricted
 
-### Example Object Access
+Evidence
 
-| Salesforce Object | Access |
-|---|---|
-| Accounts | Read |
-| Contacts | Read / Create / Edit |
-| Cases | Read / Create / Edit |
-| Leads | Restricted |
-| Opportunities | Restricted |
-| Administrative Objects | Restricted |
+<img width="1558" height="499" alt="HR Employee profile and permission set" src="https://github.com/user-attachments/assets/2b3ff70d-606b-4d29-8f81-fedd17373587" />
+9. HR Manager Access
+Role
 
-### Evidence
-<img width="1558" height="499" alt="image" src="https://github.com/user-attachments/assets/2b3ff70d-606b-4d29-8f81-fedd17373587" />
----
+HR Manager
 
-# 8. HR Manager Access
+Profile
 
-## Role
+Mocorperate HR Manager
 
-`HR Manager`
+Permission Set
 
-## Profile
-
-`Mocorperate HR Manager`
-
-## Permission Set
-
-`Mocorperate HR Manager Access`
+Mocorperate HR Manager Access
 
 The HR Manager receives broader access than an HR Employee because of increased business responsibilities.
 
 However, the manager does not automatically receive Salesforce Administrator-level privileges.
 
-This demonstrates **least privilege based on job responsibility**.
+This demonstrates least privilege based on job responsibility.
 
-```text
+text
 HR Employee
      │
      │ Limited HR access
@@ -286,30 +266,23 @@ HR Manager
      │ Increased HR access
      ▼
 SVP Human Resources
-```
 
-### Evidence
+Evidence
 
-<img width="1558" height="499" alt="image" src="https://github.com/user-attachments/assets/2b3ff70d-606b-4d29-8f81-fedd17373587" />
+<img width="1189" height="522" alt="HR Manager profile" src="https://github.com/user-attachments/assets/254b1706-0144-4a56-8bf0-2c2ab7077cce" /> <img width="1257" height="804" alt="HR Manager permission set" src="https://github.com/user-attachments/assets/e6c65176-9696-4329-b3f7-4ba984db12e6" /> 
 
-<img width="1189" height="522" alt="image" src="https://github.com/user-attachments/assets/254b1706-0144-4a56-8bf0-2c2ab7077cce" />
+<!-- TODO: the first screenshot that was here duplicated the HR Employee one. Add a dedicated HR Manager permission screenshot if you have one. -->
 
-<img width="1257" height="804" alt="image" src="https://github.com/user-attachments/assets/e6c65176-9696-4329-b3f7-4ba984db12e6" />
-
----
-
-# 9. Access Control Model
+10. Access Control Model
 
 The final Salesforce authorization model separates the different IAM controls.
 
-| Control | Function |
-|---|---|
-| Role | Determines record visibility through hierarchy |
-| Profile | Defines baseline permissions |
-| Permission Set | Adds specific permissions |
-| User | Receives the assigned access |
-
-# 10. Least Privilege
+Control	Function
+Role	Determines record visibility through hierarchy
+Profile	Defines baseline permissions
+Permission Set	Adds specific permissions
+User	Receives the assigned access
+11. Least Privilege
 
 The Salesforce implementation follows the principle of least privilege.
 
@@ -317,15 +290,13 @@ Users are not given unrestricted access simply because they belong to a departme
 
 Instead, access is based on:
 
-- Job responsibility
-- Organizational role
-- Required business functions
-- Required Salesforce objects
-- Required actions
-
-### Example
-
-```text
+Job responsibility
+Organizational role
+Required business functions
+Required Salesforce objects
+Required actions
+Example
+text
 HR Employee
    ↓
 Limited HR access
@@ -337,124 +308,82 @@ Broader HR access
 Salesforce Administrator
    ↓
 Administrative access
-```
 
 This prevents normal business users from receiving unnecessary administrative privileges.
 
----
-
-# 11. Testing & Validation
+Part 3: Validation & Summary
+12. Testing & Validation
 
 The environment was tested to validate both authentication and authorization.
 
-| Test | Expected Result | Status |
-|---|---|---|
-| Microsoft 365 authentication | User successfully authenticates | ✅ PASS |
-| Microsoft 365 license assignment | User receives assigned services | ✅ PASS |
-| Salesforce SSO | User authenticates through IdP | ✅ PASS |
-| SAML identity mapping | Correct Salesforce user identified | ✅ PASS |
-| HR Employee access | Limited business access | ✅ PASS |
-| HR Manager access | Broader HR access | ✅ PASS |
-| Administrative permissions | Restricted from HR users | ✅ PASS |
-| Salesforce role hierarchy | Record access follows hierarchy | ✅ PASS |
-
----
-
-# 12. SSO Troubleshooting
-
-During the Salesforce SSO implementation, authentication and identity mapping were validated to ensure the Identity Provider and Salesforce were correctly identifying the same user.
-
-Troubleshooting included validation of:
-
-- SAML configuration
-- Federation ID
-- User identity
-- Salesforce user mapping
-- Identity Provider configuration
-- SSO settings
-- Authentication results
-
-
-> Successful authentication at the Identity Provider does not always mean the application will successfully authorize or map the user. The complete authentication chain must be validated.
-
----
-
-# 13. Security Controls Implemented
-
-### 🔑 Centralized Identity
+Test	Expected Result	Status
+Microsoft 365 authentication	User successfully authenticates	✅ PASS
+Microsoft 365 license assignment	User receives assigned services	✅ PASS
+Salesforce SSO	User authenticates through IdP	✅ PASS
+SAML identity mapping	Correct Salesforce user identified	✅ PASS
+HR Employee access	Limited business access	✅ PASS
+HR Manager access	Broader HR access	✅ PASS
+Administrative permissions	Restricted from HR users	✅ PASS
+Salesforce role hierarchy	Record access follows hierarchy	✅ PASS
+13. Security Controls Implemented
+🔑 Centralized Identity
 
 Applications were integrated with centralized identity infrastructure.
 
-### 🔐 Single Sign-On
+🔐 Single Sign-On
 
 Users can authenticate to Salesforce through the configured identity provider.
 
-### 🧩 SAML Federation
+🧩 SAML Federation
 
 SAML was used to exchange authentication information between the Identity Provider and Salesforce.
 
-### 👥 Role-Based Access Control
+👥 Role-Based Access Control
 
-Salesforce roles were used to organize access according to organizational responsibility.
+Salesforce roles, profiles, and permission sets were used to organize access according to organizational responsibility.
 
-### 🔒 Least Privilege
+🔒 Least Privilege
 
 Users were restricted to the permissions required for their responsibilities.
 
-### 🛡️ Permission Management
+🛡️ Permission Management
 
 Permission Sets were used to provide additional permissions without unnecessarily modifying baseline profiles.
 
-### 📊 Access Validation
+📊 Access Validation
 
 User access was tested after implementation to verify that the authorization model behaved as expected.
 
----
-
-# 14. Skills Demonstrated
-
-### Identity & Access Management
-
-- IAM
-- RBAC
-- Least Privilege
-- Authentication
-- Authorization
-- Access Control
-
-### Identity Federation
-
-- SSO
-- SAML
-- Federation ID
-- Identity Mapping
-
-### Microsoft
-
-- Microsoft Entra ID
-- Microsoft 365
-- User and License Management
-
-### Salesforce
-
-- Roles
-- Profiles
-- Permission Sets
-- SAML SSO
-- User Access Management
-
-### Troubleshooting
-
-- SSO troubleshooting
-- Identity mapping
-- Authentication validation
-- Authorization testing
-
----
-
-# 18. Final Architecture
-
-```text
+14. Skills Demonstrated
+Identity & Access Management
+IAM
+RBAC
+Least Privilege
+Authentication
+Authorization
+Access Control
+Identity Federation
+SSO
+SAML
+Federation ID
+Identity Mapping
+Microsoft
+Microsoft Entra ID
+Microsoft 365
+User and License Management
+Salesforce
+Roles
+Profiles
+Permission Sets
+SAML SSO
+User Access Management
+Troubleshooting
+SSO troubleshooting
+Identity mapping
+Authentication validation
+Authorization testing
+15. Final Architecture
+text
                          MOCORPERATE
                               │
                               ▼
@@ -474,13 +403,10 @@ User access was tested after implementation to verify that the authorization mod
        │ Authentication  │       │ SAML SSO         │
        │ Licensing       │       │ Role Hierarchy   │
        │ User Access     │       │ Profiles         │
-       └─────────────────┘       │ Permission Sets │
+       └─────────────────┘       │ Permission Sets  │
                                  │ Least Privilege  │
                                  └──────────────────┘
-```
-
-
-# 📌 Conclusion
+📌 Conclusion
 
 This project demonstrates how IAM principles can be applied to real-world SaaS applications.
 
@@ -488,11 +414,4 @@ Microsoft 365 and Salesforce were deployed as business applications, while centr
 
 Salesforce authorization was then separated from authentication through the implementation of:
 
-**Roles → Profiles → Permission Sets**
-
-
-
-**** UP TO THE NEXT ONE ****
-UNDERSTANDING CYBERARK
-
-
+Roles → Profiles → Permission Sets
