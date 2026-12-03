@@ -40,7 +40,8 @@ Salesforce Permission Sets	Additional permissions
 <!-- TODO: add a short "Identity Integration" paragraph here stating your source of truth and sync flow (for example: on-prem AD -> Entra Connect -> Entra ID -> Okta -> Salesforce), and which system is the SAML IdP for Salesforce. -->
 
            
-           Part 1: Application Deployment & SSO
+  ** Part 1: Application Deployment & SSO.**
+   
 1. Microsoft 365 Deployment
 Overview
 
@@ -124,6 +125,7 @@ SAML certificate
 User identity mapping
 Federation ID
 SAML assertion validation
+
 4. SSO Validation
 
 The configured SSO connection was tested using an organizational user.
@@ -159,7 +161,8 @@ Authentication results
 
 Successful authentication at the Identity Provider does not always mean the application will successfully authorize or map the user. The complete authentication chain must be validated.
 
-Part 2: Salesforce Authorization (RBAC)
+**Part 2: Salesforce Authorization (RBAC)**
+
 6. Salesforce RBAC Implementation
 
 Authentication determines who the user is.
@@ -179,6 +182,8 @@ text
              ▼             ▼             ▼
         Record          Baseline       Additional
         Visibility      Permissions    Permissions
+
+        
 7. Salesforce Role Hierarchy
 
 A Human Resources role hierarchy was created to represent organizational responsibility.
@@ -240,6 +245,7 @@ Administrative Objects	Restricted
 Evidence
 
 <img width="1558" height="499" alt="HR Employee profile and permission set" src="https://github.com/user-attachments/assets/2b3ff70d-606b-4d29-8f81-fedd17373587" />
+
 9. HR Manager Access
 Role
 
@@ -313,8 +319,10 @@ Salesforce Administrator
 Administrative access
 
 This prevents normal business users from receiving unnecessary administrative privileges.
+**
+Part 3: Validation & Summary**
 
-Part 3: Validation & Summary
+
 12. Testing & Validation
 
 The environment was tested to validate both authentication and authorization.
@@ -328,6 +336,8 @@ HR Employee access	Limited business access	✅ PASS
 HR Manager access	Broader HR access	✅ PASS
 Administrative permissions	Restricted from HR users	✅ PASS
 Salesforce role hierarchy	Record access follows hierarchy	✅ PASS
+
+
 13. Security Controls Implemented
 🔑 Centralized Identity
 
