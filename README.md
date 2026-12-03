@@ -396,7 +396,9 @@ Identity mapping
 Authentication validation
 Authorization testing
 15. Final Architecture
+
 text
+
                          MOCORPERATE
                               │
                               ▼
@@ -419,6 +421,7 @@ text
        └─────────────────┘       │ Permission Sets  │
                                  │ Least Privilege  │
                                  └──────────────────┘
+
 📌 Conclusion
 
 This project demonstrates how IAM principles can be applied to real-world SaaS applications.
