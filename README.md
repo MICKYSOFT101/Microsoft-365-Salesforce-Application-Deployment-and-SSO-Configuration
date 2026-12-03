@@ -44,31 +44,8 @@ The goal was to simulate how an organization can integrate SaaS applications int
 
 # 🔐 IAM Architecture
 
-```text
-                         MOCORPERATE
-                              │
-                              ▼
-                  ┌─────────────────────┐
-                  │   Identity Layer    │
-                  │                     │
-                  │ Microsoft Entra ID  │
-                  │       / Okta        │
-                  └──────────┬──────────┘
-                             │
-                  ┌──────────┴──────────┐
-                  │                     │
-                  ▼                     ▼
-        ┌──────────────────┐   ┌──────────────────┐
-        │   Microsoft 365  │   │    Salesforce    │
-        │                  │   │                  │
-        │ User Access      │   │ SAML SSO         │
-        │ Authentication   │   │ RBAC             │
-        │ Licensing        │   │ Profiles         │
-        └──────────────────┘   │ Permission Sets │
-                               └──────────────────┘
-```
+<img width="442" height="394" alt="IAM ARCHITECTURE drawio" src="https://github.com/user-attachments/assets/fef01be4-3521-4c27-b5fc-e65077fda1b2" />
 
----
 
 # 1. Microsoft 365 Deployment
 
