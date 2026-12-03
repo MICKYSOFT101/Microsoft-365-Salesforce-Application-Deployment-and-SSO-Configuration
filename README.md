@@ -33,11 +33,14 @@ Salesforce Profiles	Baseline authorization
 Salesforce Permission Sets	Additional permissions
 
 🔐 IAM Architecture
+
+
 <img width="442" height="394" alt="IAM architecture diagram" src="https://github.com/user-attachments/assets/fef01be4-3521-4c27-b5fc-e65077fda1b2" /> 
 
 <!-- TODO: add a short "Identity Integration" paragraph here stating your source of truth and sync flow (for example: on-prem AD -> Entra Connect -> Entra ID -> Okta -> Salesforce), and which system is the SAML IdP for Salesforce. -->
 
-Part 1: Application Deployment & SSO
+           
+           Part 1: Application Deployment & SSO
 1. Microsoft 365 Deployment
 Overview
 
